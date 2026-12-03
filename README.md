@@ -13,11 +13,33 @@ Every change is shown as a preview first and only saved when you confirm. Works 
 
 ## What's included
 
-- `.mcp.json`: the Assemble MCP server at `https://app.assemblepro.com/api/mcp` (OAuth sign-in; you choose which permissions to grant).
-- `skills/price-a-job-from-drawings`: the drawings → takeoff → estimate workflow.
-- `skills/update-supplier-prices`: supplier price lists and bulk repricing.
+One repo serves both Claude and ChatGPT (and other clients that read the Agent Plugins format). Both read the same `skills/` folder.
+
+| File | Read by |
+|---|---|
+| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json`, `logo.png` | Claude (Claude Code, claude.ai, Cowork) |
+| `plugin.json`, `mcp.json`, `assets/` | ChatGPT and Agent Plugins clients (Codex, Copilot, Cursor) |
+| `skills/` | Both |
+
+Both MCP files point at `https://app.assemblepro.com/api/mcp` (OAuth sign-in; you choose which permissions to grant).
+
+Skills:
+
+- `setting-up-assemble`: workspace check, library, assemblies, templates, customers.
+- `price-a-job-from-drawings`: drawings → scale → takeoff → estimate → order list.
+- `update-supplier-prices`: supplier price lists and bulk repricing.
+- `tracking-won-jobs`: won/lost, payments, ordering, pipeline.
+- `importing-a-takeoff`: loading a large takeoff prepared elsewhere with as few calls as possible.
+
+Skill frontmatter sticks to the fields every client accepts (`name`, `description`, `license`). Keep it that way: Claude-only fields break uploads to claude.ai and other clients.
 
 The plugin runs no local code. It sends requests only to the Assemble server above, which returns data from your own workspace.
+
+## Releasing
+
+- Bump `version` in both `plugin.json` and `.claude-plugin/plugin.json`.
+- `claude plugin validate .` must pass.
+- ChatGPT submission ZIP: `scripts/build-chatgpt-zip.sh` (writes to `dist/`).
 
 ## Install
 
