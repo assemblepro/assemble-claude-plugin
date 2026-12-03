@@ -1,0 +1,106 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "assemble-pro",
+  "version": "1.1.0",
+  "description": "Construction takeoff and estimating: measure PDF drawings, price jobs from your library, and build estimates in Assemble.",
+  "author": {
+    "name": "Assemble Pro",
+    "url": "https://assemblepro.com"
+  },
+  "homepage": "https://assemblepro.com/mcp",
+  "license": "MIT",
+  "keywords": [
+    "construction",
+    "takeoff",
+    "estimating",
+    "quotes",
+    "contractors"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Assemble Pro",
+        "shortDescription": "Construction takeoff & quotes",
+        "longDescription": "Assemble is construction takeoff and estimating software for builders, contractors and estimators. Connect your Assemble workspace to measure PDF drawings, price jobs from your own library, and build estimates in the conversation.\n\nWhat you can do:\n- Measure drawings: ChatGPT looks at a sheet and proposes lines, areas and counts; Assemble snaps them to the drawing's linework at the sheet's scale and computes the quantities.\n- Price jobs: turn the takeoff into an estimate from your library, assemblies and templates, and set markup, margin and tax.\n- Keep prices current: apply a supplier price list or reprice a category by a percentage.\n- Answer questions about jobs, customers, order lists and your pipeline.\n\nEvery change is shown as a preview and saved only when you confirm. Sending an estimate to a customer always needs your explicit go-ahead. Works in metric and imperial units.\n\nWho it's for: people who already use Assemble to estimate construction work. You need an Assemble account and sign in when you connect.\n\nLimitations: Assemble works from the drawings and library in your workspace. It does not estimate from photos, look up live supplier prices, or take payments.",
+        "developerName": "Assemble Pro",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Measure areas, lengths and counts on PDF drawings",
+          "Build estimates from takeoff quantities",
+          "Update library prices from supplier lists",
+          "Summarise jobs, customers and pipeline"
+        ],
+        "websiteURL": "https://assemblepro.com",
+        "supportURL": "https://assemblepro.com/contact",
+        "privacyPolicyURL": "https://app.assemblepro.com/privacy",
+        "termsOfServiceURL": "https://app.assemblepro.com/terms",
+        "defaultPrompt": [
+          "Show me my open estimates and what they're worth",
+          "Measure the floor area of the kitchen on my latest drawing",
+          "Build the estimate for this job from the takeoff"
+        ],
+        "brandColor": "#2563EB",
+        "brandColorDark": "#3B82F6",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/composer-icon.png"
+      },
+      "review": {
+        "demo_recording_url": "https://REPLACE-WITH-UNLISTED-VIDEO-URL",
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Workspace summary",
+              "prompt": "What's set up in my Assemble workspace? Which units and currency do I use?",
+              "tools_triggered": "get_workspace_info",
+              "expected_behavior": "Calls get_workspace_info and reports the workspace name, unit system and currency."
+            },
+            {
+              "description": "Find a job and read its takeoff",
+              "prompt": "Find the Oak Street Extension job in Assemble and tell me its measured quantities.",
+              "tools_triggered": "find_projects, get_quantities",
+              "expected_behavior": "Finds the Oak Street Extension project and lists its takeoff quantities by group, in the workspace's units, without inventing numbers."
+            },
+            {
+              "description": "Measure a room on a drawing",
+              "prompt": "On the ground floor plan for Oak Street Extension, measure the floor area of the kitchen.",
+              "tools_triggered": "list_drawings, get_page_image, get_page_text, preview_detect_room, apply_change",
+              "expected_behavior": "Looks at the sheet, finds the kitchen, shows a preview of the detected area with the marked-up image, asks for confirmation, and saves it only after the user agrees."
+            },
+            {
+              "description": "Build an estimate from the takeoff",
+              "prompt": "Build the estimate for Oak Street Extension from the takeoff and set a 15% markup.",
+              "tools_triggered": "preview_estimate_from_takeoff, preview_estimate_pricing, apply_change, get_estimate",
+              "expected_behavior": "Previews the estimate lines and the markup change, asks before applying, then shows the estimate total."
+            },
+            {
+              "description": "Reprice library items",
+              "prompt": "Increase the prices of all timber items in my Assemble library by 8%.",
+              "tools_triggered": "search_catalog, preview_bulk_reprice, apply_change",
+              "expected_behavior": "Shows a before/after preview of the timber items, asks for confirmation, and applies the 8% increase only after the user agrees."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request: weather",
+              "prompt": "What's the weather in Dublin tomorrow?"
+            },
+            {
+              "description": "General writing not about the user's Assemble data",
+              "prompt": "Write a short blog post about trends in the construction industry."
+            },
+            {
+              "description": "Unsupported action: paying a supplier",
+              "prompt": "Pay my timber supplier's invoice for the Oak Street job."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Adds skills for workspace setup, tracking won jobs and importing a prepared takeoff; takeoff skill covers current connector limits."
+      }
+    }
+  },
+  "repository": "https://github.com/assemblepro/assemble-claude-plugin"
+}
