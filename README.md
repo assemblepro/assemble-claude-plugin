@@ -23,13 +23,19 @@ One repo serves both Claude and ChatGPT (and other clients that read the Agent P
 
 Both MCP files point at `https://app.assemblepro.com/api/mcp` (OAuth sign-in; you choose which permissions to grant).
 
-Skills:
+## Skills
 
-- `setting-up-assemble`: workspace check, library, assemblies, templates, customers.
-- `price-a-job-from-drawings`: drawings → scale → takeoff → estimate → order list.
-- `update-supplier-prices`: supplier price lists and bulk repricing.
-- `tracking-won-jobs`: won/lost, payments, ordering, pipeline.
-- `importing-a-takeoff`: loading a large takeoff prepared elsewhere with as few calls as possible.
+Each skill teaches the AI one job in Assemble. They load on their own when a request matches; you don't need to name them.
+
+| Skill | What it does | Ask things like |
+|---|---|---|
+| `setting-up-assemble` | Checks your units, currency and tax, loads your library from a price list, builds assemblies (stud walls, slabs, roofs) and creates estimate templates and customers. | "Set up my library from this price list", "Build a stud wall assembly per m²", "Create a template for extensions" |
+| `price-a-job-from-drawings` | Runs a job end to end: creates it, gets the drawings in, sets scales, measures (areas, walls, counts), stops for your review, builds and prices the estimate, then the order list. Fixes mistakes by editing or deleting shapes rather than drawing over them. | "Take off these drawings with my Extension template", "Count the doors on A-101", "Build the quote from the takeoff" |
+| `update-supplier-prices` | Applies a supplier price list or a percentage change to your library, shows what moves in your assemblies, and refreshes open estimates when you ask. | "Here's my new timber price list", "Timber went up 8%", "Refresh the rates on the Murphy quote" |
+| `tracking-won-jobs` | Records won or lost, logs deposits and stage payments, works through the order list and reports your pipeline. | "The Murphy job was accepted and paid 30%", "Mark the timber as ordered", "What did I quote this month?" |
+| `importing-a-takeoff` | Loads a takeoff measured somewhere else (another tool, a script, your own agents) in one call: every group on every sheet, as image pixels or PDF points, then checks the totals. | "Import this takeoff JSON into the Oak Street job", "Upload these 275 groups" |
+
+Every change is previewed before it's saved. If you tell the AI to go ahead without asking, it saves in one step instead and reports what it did. It always asks before sending anything to a customer or changing prices across your whole workspace.
 
 Skill frontmatter sticks to the fields every client accepts (`name`, `description`, `license`). Keep it that way: Claude-only fields break uploads to claude.ai and other clients.
 
@@ -37,9 +43,11 @@ The plugin runs no local code. It sends requests only to the Assemble server abo
 
 ## Releasing
 
+- Ship server changes first. The skills name tools (`list_measurements`, `preview_measurements_edit`, `preview_takeoff_import`, `apply_now`) that must be live on `app.assemblepro.com` before a plugin release that mentions them.
 - Bump `version` in both `plugin.json` and `.claude-plugin/plugin.json`.
 - `claude plugin validate .` must pass.
 - ChatGPT submission ZIP: `scripts/build-chatgpt-zip.sh` (writes to `dist/`).
+- Renaming this repo: follow [docs/renaming-the-repo.md](docs/renaming-the-repo.md). Don't rename it from GitHub settings on its own.
 
 ## Install
 
