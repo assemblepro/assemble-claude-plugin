@@ -1,5 +1,7 @@
 # Assemble for Claude
 
+> **This repo has moved to [assemblepro/assemble-pro-plugin](https://github.com/assemblepro/assemble-pro-plugin).** It stays up so existing installs keep updating: its marketplace now loads the plugin from the new repo. Open issues and pull requests there.
+
 Assemble is construction takeoff and estimating software for builders, contractors and estimators. This plugin connects Claude to your Assemble workspace so you can measure PDF drawings, price jobs from your own library of materials and assemblies, and build estimates without leaving the chat.
 
 ## What it does
@@ -47,7 +49,7 @@ The plugin runs no local code. It sends requests only to the Assemble server abo
 - Bump `version` in both `plugin.json` and `.claude-plugin/plugin.json`.
 - `claude plugin validate .` must pass.
 - ChatGPT submission ZIP: `scripts/build-chatgpt-zip.sh` (writes to `dist/`).
-- Renaming this repo: follow [docs/renaming-the-repo.md](docs/renaming-the-repo.md). Don't rename it from GitHub settings on its own.
+- Moved: see [assemble-pro-plugin/docs/moving-from-the-old-repos.md](https://github.com/assemblepro/assemble-pro-plugin/blob/main/docs/moving-from-the-old-repos.md).
 
 ## Install
 
