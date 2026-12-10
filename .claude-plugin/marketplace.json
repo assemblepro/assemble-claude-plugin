@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "assemble-pro",
-      "source": "./",
+      "source": {"source": "github", "repo": "assemblepro/plugin"},
       "description": "Construction takeoff and estimating: measure PDF drawings, price jobs from your library, and build and send estimates in Assemble."
     }
   ]

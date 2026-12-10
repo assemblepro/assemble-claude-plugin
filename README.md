@@ -1,5 +1,7 @@
 # Assemble for Claude
 
+> **Moved:** the plugin now lives at [assemblepro/plugin](https://github.com/assemblepro/plugin). This repo is archived; its marketplace entry points there, so `/plugin marketplace update assemblepro` keeps you current.
+
 Assemble is construction takeoff and estimating software for builders, contractors and estimators. This plugin connects Claude to your Assemble workspace so you can measure PDF drawings, price jobs from your own library of materials and assemblies, and build estimates without leaving the chat.
 
 ## What it does
